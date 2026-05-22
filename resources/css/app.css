@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+    
+    body {
+        @apply font-body bg-pink-25 text-gray-700;
+        background-image: 
+            radial-gradient(circle at 20% 20%, rgba(252, 231, 243, 0.6) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(255, 228, 230, 0.5) 0%, transparent 50%),
+            radial-gradient(circle at 60% 10%, rgba(253, 242, 248, 0.8) 0%, transparent 40%);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+        @apply font-display;
+    }
+}
+
+@layer components {
+    /* === CARDS === */
+    .card {
+        @apply bg-white/80 backdrop-blur-sm rounded-3xl shadow-card border border-pink-100/50 p-6;
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        @apply shadow-pink;
+        transform: translateY(-2px);
+    }
+    
+    .card-sm {
+        @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-card border border-pink-100/50 p-4;
+    }
+
+    /* === BUTTONS === */
+    .btn-primary {
+        @apply bg-gradient-to-r from-pink-400 to-rose-400 text-white font-medium px-6 py-3 rounded-2xl shadow-pink transition-all duration-300;
+    }
+    
+    .btn-primary:hover {
+        @apply shadow-pink-lg -translate-y-0.5 from-pink-500 to-rose-500;
+    }
+    
+    .btn-secondary {
+        @apply bg-pink-50 text-pink-600 border border-pink-200 font-medium px-6 py-3 rounded-2xl transition-all duration-300;
+    }
+    
+    .btn-secondary:hover {
+        @apply bg-pink-100 border-pink-300;
+    }
+    
+    .btn-ghost {
+        @apply text-pink-500 hover:bg-pink-50 px-4 py-2 rounded-xl transition-all duration-200;
+    }
+
+    /* === INPUTS === */
+    .input-field {
+        @apply w-full bg-white/70 border border-pink-200 rounded-2xl px-4 py-3 text-gray-700 placeholder-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-transparent transition-all duration-200;
+    }
+    
+    .input-label {
+        @apply block text-sm font-medium text-pink-700 mb-1.5;
+    }
+
+    /* === BADGES === */
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+    }
+    
+    .badge-pink {
+        @apply badge bg-pink-100 text-pink-700;
+    }
+    
+    .badge-rose {
+        @apply badge bg-rose-100 text-rose-700;
+    }
+    
+    .badge-lavender {
+        @apply badge bg-purple-100 text-purple-700;
+    }
+    
+    .badge-cream {
+        @apply badge bg-amber-100 text-amber-700;
+    }
+
+    /* === PROGRESS === */
+    .progress-bar {
+        @apply h-2 rounded-full bg-pink-100 overflow-hidden;
+    }
+    
+    .progress-fill {
+        @apply h-full rounded-full bg-gradient-to-r from-pink-400 to-rose-400 transition-all duration-700;
+    }
+
+    /* === MOOD === */
+    .mood-btn {
+        @apply w-12 h-12 rounded-2xl flex items-center justify-center text-2xl cursor-pointer transition-all duration-200 border-2 border-transparent;
+    }
+    
+    .mood-btn:hover {
+        @apply scale-110 border-pink-300;
+    }
+    
+    .mood-btn.selected {
+        @apply border-pink-400 bg-pink-50 scale-110;
+    }
+
+    /* === NAV === */
+    .nav-link {
+        @apply flex items-center gap-3 px-4 py-3 rounded-2xl text-gray-600 font-medium transition-all duration-200;
+    }
+    
+    .nav-link:hover {
+        @apply bg-pink-50 text-pink-600;
+    }
+    
+    .nav-link.active {
+        @apply bg-gradient-to-r from-pink-100 to-rose-100 text-pink-700 font-semibold shadow-soft;
+    }
+
+    /* === CHECKBOX === */
+    .task-checkbox {
+        @apply w-5 h-5 rounded-lg border-2 border-pink-300 checked:bg-pink-400 checked:border-pink-400 focus:ring-pink-300 cursor-pointer transition-all duration-200;
+    }
+
+    /* === ANIMATIONS === */
+    .animate-slide-in {
+        animation: slideIn 0.4s ease-out;
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    /* === DECORATIVE === */
+    .flower-decoration::before {
+        content: '🌸';
+        position: absolute;
+        opacity: 0.15;
+        font-size: 6rem;
+        pointer-events: none;
+    }
+
+    /* === STREAK === */
+    .streak-flame {
+        @apply text-2xl animate-pulse-soft;
+        filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.5));
+    }
+
+    /* === SCROLLBAR === */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: #fdf2f8;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: #f9a8d4;
+        border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: #f472b6;
+    }
+}
+
+/* === KEYFRAMES === */
+@keyframes slideIn {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+/* === MOTIVASI POPUP === */
+.motivation-popup {
+    animation: popupIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popupIn {
+    0% { transform: scale(0.5) translateY(20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* === RING PROGRESS === */
+.progress-ring__circle {
+    transition: stroke-dashoffset 1s ease-in-out;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}

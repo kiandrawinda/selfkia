@@ -1,0 +1,38 @@
+{
+    "name": "laravel/selfgrowth",
+    "type": "project",
+    "description": "Self Growth Journal & To-Do List App",
+    "require": {
+        "php": "^8.2",
+       "laravel/framework": "^12.0",
+        "laravel/breeze": "^2.4",
+        "laravel/sanctum": "^4.3",
+        "laravel/tinker": "^2.10"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/pint": "^1.13",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-install-cmd": [
+            "@php artisan key:generate --ansi"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
